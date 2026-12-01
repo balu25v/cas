@@ -1,0 +1,118 @@
+Day1&2 DevOps class notes:
+====================================
+
+CLASS NOTES-DAy1
+=======================================================
+whoami -- check user name details -> user who logged
+
+mkdir = it is used to create a directory
+syntax= mkdir -p directory_name
+
+Eg = mkdir -p siri :it will create a directory in the current directory /
+Eg = mkdir -p /home/ubuntu/siri/sowi :it will create a directory sowi in the place /home/ubuntu/siri
+
+-p = checks whether the directory exists or not, if the directory exists it will ignore the error messages. If the directory does not exists it will create a new directory.
+
+Touch = is used to create empty files
+eg = touch file1: it will create a empty file in the current directory
+
+touch /home/ubuntu/siri/file2 :it will create a file in the path /home/ubuntu/siri
+cd(change directory): it is used to switch from one directory to another directory
+
+cd path_of_directory
+eg; cd/home/ubuntu/siri it will swtich to the directory /home/ubuntu/siri
+
+
+pwd - present working directory: it will display current working directory
+ls : it is used to list files and directories
+eg -> ls display files and directories from the current path
+
+ls  /home/ubuntu/siri --> it will display files directories from the path  /home/ubuntu/siri
+
+praticals commands
+
+ 1  ls
+ 2  mkdir
+ 3  mkdir dir1
+ 5  mkdir siri1
+ 6  ls
+ 8  mkdir -p siri1
+11  pwd
+12  mkdir -p /home/ubuntu/siri1
+13  ls
+16  cd siri1
+17  pwd
+18  touch ram
+19  ls
+20  cd home/ubuntu
+23  touch file1
+24  pwd
+25  ls
+27  touch /home/ubuntu/siri1/file2
+28  pwd
+29  ls
+30  cd /home/ubuntu/siri1
+32  ls /home/ubuntu
+33  cp - copy or take backup file
+
+==================================================================================
+Note :
+ls dir_path -->> it will display the files directories inside the specified directory
+cp source->destination -->> it will copy a file from one location to another
+touch file name ->>> it will create an empty file
+mkdir ->>it will create a directory (folder)
+cat filename -->> it will display the content inside a file
+vi file --> using the vi editor, we can create a new file or  add/edit content in an existing file
+
+=======================================================
+Day2 Class:
+=======================================================
+
+ls -l   ->It will display the files and directories in the long list
+ls -lt  ->Recently created files/directories will appear on top
+Ls -lrt ->Recently created files/directories will be displayed on bottom
+ls -a   ->It will display all (hidden as well as normal files and directories
+
+=============================================================================
+
+By using Vi editor we will add the content to the file
+
+Vi file_name
+
+Press "I" -> it will move to the insert mode
+
+Add some contents
+
+Press "ESC" to come out of the insert mode
+ i	Insert/edit content
+ Esc	Exit Insert Mode
+:w	it will just save the contents
+:wq	Save and quit
+:q	Quit if there are no unsaved changes
+:q!	Quit without saving changes
+:wq!    save and quit forcefully
+
+cat file_name -> it will display the contents of the file
+
+cp-> it is used to copy the files/directories form source to destination
+Syntax: cp source-path to destination-path
+
+Ex: cp /home/ubuntu/f1/home/ubuntu/balu
+It will copy a file f1 from /home/ubuntu to the path /home/ubuntu/balu
+
+cp-r /home/ubuntu/dir1 /home/ubuntu/balu
+*- r" stands for recursive
+It will copy a directory dir1 from/home/ubuntu to /home/ubuntu/balu
+
+mv -> mv is used to rename the file/directory and also used to move the files/directories from one place to another
+place
+
+Ex: mv filel filez
+ex : mw dir1 dir2
+It will rename a file/directory
+
+Mv dir1 /home/ubuntu/balu
+It will move the directory dirl from the current directory to /home/ubuntu/balu
+mv *txt
+mv *
+==================================================================================

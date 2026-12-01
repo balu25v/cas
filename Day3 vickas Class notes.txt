@@ -1,0 +1,401 @@
+Day3 Class notes:
+===========================================================
+To check/view the file permission ->  ls -l file_name
+to check/view the directory permission  -> ls-ld directory_name
+to check permission of all files and directories -> ls -l
+----------------------------------------------------------------
+Types of permissions
+Character  Permission        Meaning
+r          Read             Read file contents
+w          Write            Modify file contents
+x          Execute          Execute a file
+-          No permission    Permission not granted
+note: The order is always rwx Never change the order.
+======================================================
+d  rwx       rwx       r-x
+   U-user   G-group   O-other
+dev
+ p1 - user
+ p2 - group
+ p5 - group
+test
+ p3 -others
+ p4 -others
+ p6 -others
+Assume p1 will create one file
+In above example p1
+
+I need give all permission for user, read(r) write(w) for group, read(r) for others
+rwx  = user permissions
+rw-  = group permissions
+r--  = others permissions
+-----------------------------------------------------
+User: Read, Write, Execute → rwx
+Group: Read, Write → rw-
+Others: Read only → r--
+
+Permission Value
+Read(r)    4
+Write(w)   2
+Execute(x) 1
+
+rwx 7  = user
+rw= 6  = group
+r = 4  = others
+
+7-6-4
+
+user(rw). group(rx). other(x)
+     6          5          1
+chmod -it used change permission file or directory
+example : all permission for user, read write for group read for others
+
+chmod 764 filename
+chmod -R 764 directoyname - it will change permission for directory
+example: rw -user, r group , r others
+
+chmod  644 filename
+chmod  -R 644 directoryname
+example : add x -user , remove write permission,
+ 
+chmod u+x,g-w filename
+chmod -R u+x,g-w directoryname
+
+chmod a+u filename - all permission for users
+chmod a+u, a+g, a+x filename--- added all permissions for user, group and others
+chmod a-u,a-g,a-o --- remove all permissions for users, group, others
+chmod a+u
+======================================================
+Day4 class:
+======================================================
+du → how do you Check Disk Usage (Size) of the file or directory
+du -sh filename/directory name
+du → stands for Disk Usage
+s  → stands for size
+h  → stands for Human-readable format
+
+How do you check the size of the system - (disk size)
+df -h -> it will display size of all the disk drives. (system)
+df -h . -> it will display size of the current drive.
+
+redirect (>)it is used to write the output of one command to a file.
+if the file does not exist, it create a new file and write the output.
+if the file already exists it will overwrite the contents
+example : ls > file_name
+ 
+append (>>): it is used to append the output of a command to end of file.
+if the file exists it will append the output at the end of the file. If the file does not exist,
+it will create a new file and write the output.
+example : ls >> file_name
+
+head : head is command which is used to display first/ topmost n number of lines
+head file_name > it will display first 10 lines
+head -5 file_name > it will display first 5 lines
+head -14 file_name >it will display first 14 lines
+
+tail: it used display last n number of lines from a file.
+tail file_name > it will display last 10 lines
+tail -5 file_name > it will display last 5 lines
+tail -1 file_name > it will display last 1 line
+
+wc (word count) it is used to count number of words, lines, characters in a file
+wc file_name    > it display number lines, number words , number characters.
+wc -l file_name > it will display number lines from a file.
+wc -w file_name > it will display number words from a file.
+wc -c file_name > it will display total number characters from a file
+
+hostname > it is used to check server name .
+
+hostname -i > it used to check Ip address.
+
+how do you check the version of the Linux
+
+Debian/ubuntu: cat /etc/os-release
+:It is used to check the Debian/Ubuntu OS version
+
+redhat/centOS: lsb_release -a
+It is used to check version details
+Example : uname -a
+ O/P >>>Linux ip-172-31-22-0 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+Example: cat /etc/os-release
+ O/P >>> PRETTY_NAME="Ubuntu 26.04.1 LTS"
+         NAME="Ubuntu"
+         VERSION_ID="26.04"
+         VERSION="26.04.1 LTS (Resolute Raccoon)"
+         VERSION_CODENAME=resolute
+         ID=ubuntu
+         ID_LIKE=debian
+
+echo : echo is used to print the statements
+example : echo "welcome to the devops class"
+==============================================================
+Day5 Class:
+============================================================
+Pipe(|): It is used to pass the output of one command as an input for another command
+Ex: To display line 5 and 6
+syntax: head -6 file name | tail -2
+
+ex: To display line 11 to 15
+syntax: HEAD -15 filename | tail -5
+
+to Copy line 22 to another file
+head -22 file_name | tail -1 > file name
+
+Q: How do you count number of characters in line 17
+head -17 file_name |tail -1 | WC -C
+
+Q: How do you count number of words in line 7 and redirect the output to another file
+head -7 filename | tail -1 | wc -w > new_file
+
+grep: grep is used to search a pattern from the file. It will display the line which contain the pattern
+grep "Version" filename    -- It is case sensitive, It display the line which contains a pattern
+grep -w "version" filename -- It will search for the word "version" and display the line if it matches
+
+grep -i "version" filename -- It is case insensitive, it will display the line which contain the pattern
+grep -c "version" filename -- It will count the number of lines which contain the "version" filename
+grep -e "Version" -e "CODENAME" filename -- It will search for multiple patterns from the file. It is also called as e grep
+
+grep -1 "pattern" *    -- It will display the files/filename which contains a pattern only form the current directory
+grep -1 -r "pattern" * -- It will display the file name which contain a pattern from current directory as well as sub directory
+grep -L -r "pattern" * -- It will display the filenames which does not contain a pattern
+
+grep -i "^version" filename -- It will display the line which start with the pattern "version"
+grep -i "version$" filename -- It will display the line which ends with the pattern "version"
+
+grep "^$" filename -- It will display empty Lines (cap ^ symbol)
+grep -c "^$" filename -- It will count number of empty lines
+grep -v "version" filename -- It will display lines which does not contain a pattern
+grep -n "version" filename -- It will display the line which contain a pattern along with line number head -22 filename |
+
+==============================================================
+Day6 Class:
+==============================================================
+Sed (steam editor) it is used to perform the below operations
+1. Replace/sustute  the string by another string in a file.
+2. To Delete n no. of lines
+3. To print n no. of lines
+
+Eg. sed 's/linux/windows' filename
+It will replace the string linux By windows only in the console not in a file.
+
+NOTE:
+-i → make the change in the file
+5 → line number 5
+s → substitute/replace
+Linux → old word
+windows → new word
+g → replace all matches in that line
+I → case-insensitive
+Case-insensitive → Treats uppercase and lowercase letters as the same.
+Case-sensitive → Treats uppercase and lowercase letters as different.
+
+sed -i 's/devops//Ig' filename - replace with empty
+
+sed -i's/linux/windows/g' filename - it will replace linux by windows in all lines of a file and it is case sensitive.
+Here-i is used to update the changes in a file.
+
+==========s → substitute/replace=============
+sed -i '5s/linux/windows/Ig' filename -> it will replace the word linux by windows in 5th line and it is case insensitive (I)
+sed -i '2,5s/linux/windows/Ig' filename. -> it will replace word linux by windows from 2nd line to 5th line.
+sed -i -e '5s/linux/windows/Ig' -e '7s/nov/oct/lg' filename -> it will replace linux by windows in 5th line and nov by oct in 7th line.
+Sed -i '$s/linux/windows/Ig' filename -> it will replace linux by windows in last line of a file.
+Sed -i '5s/linux//Ig' filename -> it will delete the word linux in 5th line of a file.
+
+===(P)Display lines or Row====================
+Sed -n '2p'   filename - it will display 2nd line of a file
+Sed -n '2,5p' filename - it will display from 2 to line 5 of a file
+Sed -n '2p;5p'filename - it will display line 2 and line 5
+Sed -n '$p'   filename - it will display last line of a file
+===Delete(D)lines===========
+Sed -i '2d' filename   - it will 2nd line of a file
+Sed -i '2,5d' filename - it will delete from 2nd line to 5th line
+Sed -i '2d;5d' filename- it will delete line 2 and line 5
+sed -i '$d' filename   - it will delete last line.
+=================================
+p  = display/print
+s  = replace
+d  = delete
+$  = last line
+-i = change the original file
+-n = display only requested lines
+g  = replace all matches in the selected line
+I  = case-insensitive
+
+==================================
+Day7 Class:
+==========================================
+find :is used to search the path for the specified file.
+
+find . -name filename → It will search for the file in the current path. By default, find is recursive, so it will search upto nth level of subdirectories. It is case-sensitive.
+
+find . -iname filename - it case insensitive it will search the file in the current path
+find / -iname filename - it will search the file in whole server.
+find /home/ubuntu/dir1 -iname file_name - it will search the file in the specified path /home/ubuntu/dir1
+
+list the all files which  was modified 3 months ago?
+find . -type f -mtime -90: It will list all files that were modified within the last 90days.
+find . -type f -mtime +3 : it will list files which was modified 3days ago.
+find . -type f -mtime -3 : It will list files that were modified within the last 3days.
+
+===============================================
+ Easy way to remember
+-mtime -3 → modified within the last 3 days
+-mtime +3 → modified more than 3 days ago
+-mtime -90 → modified within the last 90 days
+================================================
+
+find . -type f -mmin -10  : it will display the file created or modified within 10 minutes.
+find . -type f -mmin +10  : it will display the file created or modified before 10 minutes.
+find . -type f -perm 664  : it will list all the files which have the permission 664.
+find . -type f ! perm 664 : it will list all the files which don't have the permission 664.
+find . -type f -empty     : it will display only empty files.
+find . -type f -size +2k  : it will display all the files which have size 2K.
+find . -type f -size -2k  : it will display all files which don't have size 2k.
+
+find . maxdepth 1 -type f -mmin -30 : it will display all the files which was modified or created within 30 minutes only from the current directory.
+here   maxdepth is used to restrict the find command to search in all the nth level sub directories.
+
+find . maxdeptg 2 type -30: it will display all the files which was modified
+or created within 30 minutes only from current directory and 1st level sub directory.
+
+maxdepth =3 : current dir and 1st & 2nd level sub directory
+
+find all the files which are modified within 30 minutes and delete that files
+find . -type f -mmin -30 | xargs rm -rf
+find . -type f -mmin -30
+find . -type f -mmin -90
+
+xargs :it used to pass group of values in a sequence.
+
+I need to delete file1.c & file2.c
+rm -rf file1
+rm -rf file2
+or
+rm -rf file1 file2 ->if we use the find it will list the file
+
+Day7 Class:
+==========================================
+find :is used to search the path for the specified file.
+find . -name filename → It will search for the file in the current path. By default,
+find is recursive, so it will search upto nth level of subdirectories. It is case-sensitive.
+
+find . -iname filename - it case insensitive it will search the file in the current path
+find / -iname filename - it will search the file in whole server.
+find /home/ubuntu/dir1 -iname file_name - it will search the file in the specified path /home/ubuntu/dir1
+
+list the all files which  was modified 3 months ago?
+find . -type f -mtime -90: It will list all files that were modified within the last 90days.
+find . -type f -mtime +3 : it will list files which was modified 3days ago.
+find . -type f -mtime -3 : It will list files that were modified within the last 3days.
+
+========Easy way to remember=======================
+-mtime -3  → modified within the last 3 days
+-mtime +3  → modified more than 3 days ago
+-mtime -90 → modified within the last 90 days
+================================================
+
+find . -type f -mmin -10  : it will display the file created or modified within 10 minutes.
+find . -type f -mmin +10  : it will display the file created or modified before 10 minutes.
+
+find . -type f -perm 664  : it will list all the files which have the permission 664.
+find . -type f ! perm 664 : it will list all the files which don't have the permission 664.
+
+find . -type f -empty     : it will display only empty files.
+find . -type f -size +2k  : it will display all the files which have size 2K.
+find . -type f -size -2k  : it will display all files which don't have size 2k.
+
+find . maxdepth 1 -type f -mmin -30 : it will display all the files which was modified or created within 30 minutes only from the current directory.
+here   maxdepth is used to restrict the find command to search in all the nth level sub directories
+
+find . maxdeptg 2 type -30: it will display all the files which was modified
+or created within 30 minutes only from current directory and 1st level sub directory
+
+maxdepth =3 : current dir and 1st & 2nd level sub directory
+
+find all the files which are modified within 30 minutes and delete that files
+find . -type f -mmin -30 | xargs rm -rf
+find . -type f -mmin -30
+find . -type f -mmin -90
+
+xargs :it used to pass group of values in a sequence.
+
+I need to delete file1.c & file2.c
+rm -rf file1
+rm -rf file2
+or
+rm -rf file1 file2 ->if we use the find it will list the file
+
+rm - it used to delete the file/ directory
+rm -rf filename or directoryname here r reference to recursive
+rm -rf . or rm -rf * all files and directories form current path
+
+Day8 Class
+-----------------------------------------------------------------
+Cut is used to display the contents in column wise.
+
+Cut -d " " -f1   filename - It will display the first field.
+Cut -d " " -f1,3 filename - It will display the column 2 and column 3.
+Cut -d " " -f1-3 filename - It will display from column 1 to column 3.
+
+AWK - It is used to cut the file contents both in column wise as well as the row wise.
+Awk -F "" "{print $5}' filename   - It will print the column five.
+Awk -F "" "{print $NF}' filename  - it will print the last column. NF - Number of Fields.
+Awk -F "" "{print $(NF-1)}' filename - It will print last but first column.
+Awk -F "" "{print $2,$5)' filename - It will print second and fifth column.
+Awk -F "" '{print $0]' filename - It will print all columns of a file.
+
+Row and columns
+Awk -F "" 'NR == 1 {print $3)' filename - It will print column 3 from line-one of a file.
+Awk -F "" 'NR == 1, NR == 5 {print $3]' filename - It will print column 3 from line 1 to line 5.
+Awk -F "" 'NR == 1 | | NR =: 5 {print $3)' filename - It will print column 3 from line 1 and line 5
+
+
+Chown - It is used to change the ownership (Username & group name of file or Directory)
+to execute chown command we required admin or root permissions.
+
+chown -R username:groupname directoryname - It will change the username & group name for the directory.
+Ex :- sudo chown -R ubuntu:ubunutu Devops - it will change the username & group name as ubuntu for the directory.
+chown ubuntu:ubuntu fi-name - It will change the username & group name for the file.
+Chown ubuntu filename - It will change username for the file.
+Chown :ubuntu filename - It will change group name for the file.
+
+Sudo(Sudours) - it is used to execute the command with root permission|
+SUD - super user does
+Ex sudo chown ubuntu :ubuntu filename-
+su -super user _ it is used to switch from once user to another user
+su -ubuntu - it is used to switch ubuntu user.
+su -balu - it is used to switch balu user, but before switching balu user has to exit.
+sudo su - it used to switch root user
+
+Day 9 class :
+=======================================================
+
+add user
+it is used to create  anew user
+ adduser balu
+or
+useradd -d / home/username -m username
+-d => directory
+
+eg: adduser balu_user
+
+passwd: it is used to set or remove the password for the user.
+passwd  username => use to set the password for the user.
+passwd -d username => use to remove the password.
+
+both operation will handle through route path
+
+How do u check the number of users in a server?
+ cat /etc/passwd | wc -|
+
+Whoạmi
+  it will tell us uer current name
+
+how do u login to remote server
+  by using ssh
+  ssh username@servername
+
+How do u do passwordless connection b/w 2 server
+ under server1 create a ssh keys by using ssh-keygen command.
+ copy this public key and go to server 2 , paste this public key in authorized keys file under .ssh folder.
+ next time we login without a password.|
