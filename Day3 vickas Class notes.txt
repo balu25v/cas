@@ -361,9 +361,9 @@ Chown ubuntu filename - It will change username for the file.
 Chown :ubuntu filename - It will change group name for the file.
 
 Sudo(Sudours) - it is used to execute the command with root permission|
-SUD - super user does
+sudo - super user does
 Ex sudo chown ubuntu :ubuntu filename-
-su -super user _ it is used to switch from once user to another user
+su -switch user  - it is used to switch from once user to another user
 su -ubuntu - it is used to switch ubuntu user.
 su -balu - it is used to switch balu user, but before switching balu user has to exit.
 sudo su - it used to switch root user
@@ -430,24 +430,15 @@ hard link :- it is shortcut to a file if you make any changes in original file i
 the i-node of a file (memory address for the file)
 syntax: In filename linkname
 
-
 how do you list the process running in a background. ?
+ps -e :> it will print all the process within the server with more detailed [output.
 
-ps -e
-it will print all the process within the server with more detailed[output.
+ps ->it will display all the process of current user.
+ps-e :> it will display all the process within the server
 
-ps
-it will display all the process of current user.
+ps -u username  :>it used to display the process started by the specific user 
 
-ps-e
-it will display all the process within the server
+how do you check specific process is running or not? :> ps -ef |grep -i process_name
 
-ps -u username 
-it used to display the process started by the specific user 
-
-how do you check specific process is running or not?
-ps -ef |grep -i process_name
-
-how do you kill the process
-kill-9 process_name /Process_is
+how do you kill the process :>kill-9 process_name /Process_is
 
