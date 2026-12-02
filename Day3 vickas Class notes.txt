@@ -410,7 +410,7 @@ scp
 scp is used to copy the files from one server to another server. to use scp command, password less connection or pem file is required.
 syntax: scp filename username(second_server)@servername:path -> it will copy a file from one server to another server
 ex : scp file risha@172.31.33.114:/home/risha/ [-R for directory]
-scp -R directory_name risha@172.31.33.114:/home/risha/ -> it will copy a directory from one server to another server
+scp -r directory_name risha@172.31.33.114:/home/risha/ -> it will copy a directory from one server to another server
 
 difference between scp and rsync
 scp is used to copy the files from one server to another server. while copying, if it stop due to network issues once the system is back it will start copying from the
