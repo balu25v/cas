@@ -1,3 +1,4 @@
+
 Day3 Class notes:
 ===========================================================
 To check/view the file permission ->  ls -l file_name
@@ -399,3 +400,54 @@ How do u do passwordless connection b/w 2 server
  under server1 create a ssh keys by using ssh-keygen command.
  copy this public key and go to server 2 , paste this public key in authorized keys file under .ssh folder.
  next time we login without a password.|
+
+=====Day10===============================================
+==========================
+DAy -10 
+
+
+scp
+scp is used to copy the files from one server to another server. to use scp command, password less connection or pem file is required.
+syntax: scp filename username(second_server)@servername:path -> it will copy a file from one server to another server
+ex : scp file risha@172.31.33.114:/home/risha/ [-R for directory]
+scp -R directory_name risha@172.31.33.114:/home/risha/ -> it will copy a directory from one server to another server
+
+difference between scp and rsync
+scp is used to copy the files from one server to another server. while copying, if it stop due to network issues once the system is back it will start copying from the
+beginning
+rsync is also same as scp, while copying if it stopps due to network issues it will start copying where it was stopped. (once the system was back)
+
+
+link
+link is a shortcut to a file.
+two types of link :- 1. soft link | 2. hard link
+1. soft link :- it is also known as symbolic link. it is shortcut to a file. if you make any changes in original file it will reflect in link. if the file is deleted then the link does not
+work.
+syntax: In -s filename linkname
+ex: In -s file1 link1
+
+hard link :- it is shortcut to a file if you make any changes in original file it will reflect in hard link. if I delete the original file, hard link will work. because it points to
+the i-node of a file (memory address for the file)
+syntax: In filename linkname
+
+
+how do you list the process running in a background. ?
+
+ps -e
+it will print all the process within the server with more detailed[output.
+
+ps
+it will display all the process of current user.
+
+ps-e
+it will display all the process within the server
+
+ps -u username 
+it used to display the process started by the specific user 
+
+how do you check specific process is running or not?
+ps -ef |grep -i process_name
+
+how do you kill the process
+kill-9 process_name /Process_is
+
